@@ -1,23 +1,18 @@
 pipeline {
     agent any
-
     tools {
         maven 'Maven3'
     }
-
     stages {
-        stage('compile code') {
+        stage('checkout code') {
             steps {
-                sh 'mvn compile'
+                git branch: 'main', url: 'https://github.com/ProfAkymbo/jenkins-maven-tomcat.git'
             }
         }
-    }
-        
         stage('package app') {
             steps {
                 sh 'mvn package'
             }
         }
-
     }
 }
